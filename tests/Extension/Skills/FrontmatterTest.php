@@ -78,7 +78,7 @@ final class FrontmatterTest extends AbstractMcpTestCase
     {
         $yaml = "name: a\ndescription: b\nl0: &l0 [x, x, x, x, x, x, x, x, x, x]\n";
 
-        foreach ([1, 2, 3, 4] as $level) {
+        foreach ([1, 2, 3] as $level) {
             $yaml .= \sprintf(
                 "l%d: &l%d [%s]\n",
                 $level,

@@ -16,7 +16,8 @@ namespace Nexus\Mcp\Core\Schema\Elicitation;
 use Nexus\Mcp\Core\Schema\Arrayable;
 
 /**
- * Restricted schema definitions that only allow primitive types without nested objects or arrays.
+ * Restricted schema definitions for strings, numbers, booleans, and enums,
+ * without nested objects. The only arrays allowed are multi-select enums.
  *
  * @template-covariant T of array<string, mixed> = array<string, mixed>
  *
