@@ -283,6 +283,11 @@ final class TypeNodeSchemaMapperTest extends AbstractMcpTestCase
             ['type' => 'integer', 'enum' => [1, 2]],
         ];
 
+        yield 'hex, octal and binary literal union' => [
+            '0x1F|017|0b101',
+            ['type' => 'integer', 'enum' => [31, 15, 5]],
+        ];
+
         yield 'nullable string literal union' => [
             '\'a\'|\'b\'|null',
             ['type' => ['null', 'string'], 'enum' => ['a', 'b', null]],
@@ -366,6 +371,11 @@ final class TypeNodeSchemaMapperTest extends AbstractMcpTestCase
         yield 'int range negative bounds' => [
             'int<-10, -1>',
             ['type' => 'integer', 'minimum' => -10, 'maximum' => -1],
+        ];
+
+        yield 'int range hex and octal bounds' => [
+            'int<-0x10, 0o17>',
+            ['type' => 'integer', 'minimum' => -16, 'maximum' => 15],
         ];
 
         yield 'int range min sentinel' => [
