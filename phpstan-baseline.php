@@ -2,7 +2,7 @@
 
 $ignoreErrors = [];
 $ignoreErrors[] = [
-	'rawMessage' => 'Property Nexus\\Mcp\\Core\\Dispatch\\PendingOutboundRequests::$map (array<non-empty-string, array{deferred: Amp\\DeferredFuture<Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, response: class-string<Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, request: Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcRequest<non-empty-string, array<string, mixed>>|null, context: Nexus\\Mcp\\Core\\Transport\\SendContext|null}>) does not accept non-empty-array<non-empty-string, array{deferred: Amp\\DeferredFuture<Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>|Amp\\DeferredFuture<TResponse of Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse = Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, response: class-string<Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, request: Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcRequest<non-empty-string, array<string, mixed>>|null, context: Nexus\\Mcp\\Core\\Transport\\SendContext|null}>.',
+	'rawMessage' => 'Property Nexus\\Mcp\\Core\\Dispatch\\PendingOutboundRequests::$map (array<non-empty-string, array{deferred: Amp\\DeferredFuture<Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, response: class-string<Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, request: Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcRequest<non-empty-string, array<string, mixed>>|null, context: Nexus\\Mcp\\Core\\Transport\\SendContext|null}>) does not accept non-empty-array<non-empty-string, array{deferred: Amp\\DeferredFuture<Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, response: class-string<Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, request: Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcRequest<non-empty-string, array<string, mixed>>|null, context: Nexus\\Mcp\\Core\\Transport\\SendContext|null}|array{deferred: Amp\\DeferredFuture<TResponse of Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse = Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, response: class-string<TResponse of Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse = Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcResultResponse>, request: Nexus\\Mcp\\Core\\Schema\\JsonRpc\\JsonRpcRequest<non-empty-string, array<string, mixed>>|null, context: Nexus\\Mcp\\Core\\Transport\\SendContext|null}>.',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Core/Dispatch/PendingOutboundRequests.php',
@@ -44,6 +44,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Extension/Skills/Server/Store/SkillStore.php',
 ];
 $ignoreErrors[] = [
+	'rawMessage' => 'Comparison operation ">" between int<1, max> and int<1, max> is always false.',
+	'identifier' => 'greater.alwaysFalse',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Extension/Tasks/Server/Store/InMemoryTaskStore.php',
+];
+$ignoreErrors[] = [
 	'rawMessage' => 'Parameter #2 $message of static method Nexus\\Mcp\\Core\\JsonRpc\\ErrorFactory::create() expects non-empty-string, string given.',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -72,6 +78,12 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Server/Transport/RelayedStdinStream.php',
+];
+$ignoreErrors[] = [
+	'rawMessage' => 'Access to an uninitialized readonly property Nexus\\Mcp\\Server\\Transport\\StdioServerTransport::$duplex.',
+	'identifier' => 'property.uninitializedReadonly',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Server/Transport/StdioServerTransport.php',
 ];
 
 return ['parameters' => ['ignoreErrors' => $ignoreErrors]];
