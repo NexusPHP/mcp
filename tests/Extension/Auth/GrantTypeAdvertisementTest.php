@@ -18,6 +18,7 @@ use Nexus\Mcp\Core\Exception\RuntimeException;
 use Nexus\Mcp\Extension\Auth\GrantTypeAdvertisement;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -30,10 +31,9 @@ final class GrantTypeAdvertisementTest extends AbstractMcpTestCase
 {
     private const string ISSUER = 'https://auth.example.com';
 
+    #[DoesNotPerformAssertions]
     public function testAnAdvertisedGrantTypePasses(): void
     {
-        $this->expectNotToPerformAssertions();
-
         GrantTypeAdvertisement::verify(
             new AuthorizationServerMetadata(self::ISSUER, grantTypesSupported: [
                 'authorization_code',
@@ -43,10 +43,9 @@ final class GrantTypeAdvertisementTest extends AbstractMcpTestCase
         );
     }
 
+    #[DoesNotPerformAssertions]
     public function testAServerPublishingNoListIsTakenOnTrust(): void
     {
-        $this->expectNotToPerformAssertions();
-
         GrantTypeAdvertisement::verify(new AuthorizationServerMetadata(self::ISSUER), 'client_credentials');
     }
 

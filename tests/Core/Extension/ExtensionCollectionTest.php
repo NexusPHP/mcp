@@ -29,6 +29,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\TestRequest;
 use Nexus\Mcp\Tests\Fixtures\Core\TestSecondNotification;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -178,10 +179,9 @@ final class ExtensionCollectionTest extends AbstractMcpTestCase
         );
     }
 
+    #[DoesNotPerformAssertions]
     public function testDeclarationOrderDoesNotAffectKeyPairing(): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new ExtensionCollection())->add(new StubExtension(
             identifier: 'com.example/feature',
             requests: [
@@ -333,10 +333,9 @@ final class ExtensionCollectionTest extends AbstractMcpTestCase
         );
     }
 
+    #[DoesNotPerformAssertions]
     public function testAMarkerlessRequestClassIsAcceptedWhenNotRequired(): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new ExtensionCollection())->add(new StubExtension(
             identifier: 'com.example/feature',
             requests: [TestRequest::class],
@@ -566,10 +565,9 @@ final class ExtensionCollectionTest extends AbstractMcpTestCase
         $collection->assertNotOwned(TestNotification::getMethod(), isNotification: true);
     }
 
+    #[DoesNotPerformAssertions]
     public function testAssertNotOwnedPassesAnUnownedMethod(): void
     {
-        $this->expectNotToPerformAssertions();
-
         $collection = new ExtensionCollection();
         $collection->assertNotOwned('acme/unclaimed');
         $collection->assertNotOwned('acme/unclaimed', isNotification: true);

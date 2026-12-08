@@ -29,6 +29,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\ArrayLogger;
 use Nexus\Mcp\Tests\Fixtures\Core\Schema\RequestMetaObjectFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use Psr\Log\LogLevel;
 use Revolt\EventLoop;
@@ -59,10 +60,9 @@ final class StdioClientTransportTest extends AbstractMcpTestCase
         new StdioClientTransport([]);
     }
 
+    #[DoesNotPerformAssertions]
     public function testASingleElementCommandIsAccepted(): void
     {
-        $this->expectNotToPerformAssertions();
-
         new StdioClientTransport(['mcp-server'], launcher: new ScriptedSubprocessLauncher());
     }
 

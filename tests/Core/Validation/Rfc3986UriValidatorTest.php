@@ -17,6 +17,7 @@ use Nexus\Mcp\Core\Validation\Rfc3986UriValidator;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -31,10 +32,9 @@ final class Rfc3986UriValidatorTest extends AbstractMcpTestCase
      * @param non-empty-string $uri
      */
     #[DataProvider('provideAcceptsValidUriCases')]
+    #[DoesNotPerformAssertions]
     public function testAcceptsValidUri(string $uri): void
     {
-        $this->expectNotToPerformAssertions();
-
         Rfc3986UriValidator::validate($uri, 'resource "uri"');
     }
 

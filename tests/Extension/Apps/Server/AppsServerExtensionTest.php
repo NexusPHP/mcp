@@ -27,6 +27,7 @@ use Nexus\Mcp\Server\ServerBuilder;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -49,10 +50,9 @@ final class AppsServerExtensionTest extends AbstractMcpTestCase
         self::assertSame([], $extension->getNotificationHandlers());
     }
 
+    #[DoesNotPerformAssertions]
     public function testAcceptsWellFormedRegistrations(): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new AppsServerExtension())->validateRegistrations(
             [
                 new Tool(name: 'plain', inputSchema: ['type' => 'object']),
@@ -171,10 +171,9 @@ final class AppsServerExtensionTest extends AbstractMcpTestCase
         $builder->build();
     }
 
+    #[DoesNotPerformAssertions]
     public function testBuildIgnoresAResourceThatACustomStoreOverrides(): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new ServerBuilder())
             ->setServerInfo('demo', '1.0.0')
             ->enableExtension(new AppsServerExtension())
@@ -191,10 +190,9 @@ final class AppsServerExtensionTest extends AbstractMcpTestCase
         ;
     }
 
+    #[DoesNotPerformAssertions]
     public function testBuildsWithNoMethodsOfItsOwn(): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new ServerBuilder())
             ->setServerInfo('demo', '1.0.0')
             ->enableExtension(new AppsServerExtension())

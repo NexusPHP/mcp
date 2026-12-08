@@ -18,6 +18,7 @@ use Nexus\Mcp\Core\Validation\IconSrcValidator;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -32,10 +33,9 @@ final class IconSrcValidatorTest extends AbstractMcpTestCase
      * @param non-empty-string $src
      */
     #[DataProvider('provideAcceptsAConservativeSrcCases')]
+    #[DoesNotPerformAssertions]
     public function testAcceptsAConservativeSrc(string $src): void
     {
-        $this->expectNotToPerformAssertions();
-
         IconSrcValidator::validate([new Icon(src: $src)], 'tool');
     }
 
@@ -82,10 +82,9 @@ final class IconSrcValidatorTest extends AbstractMcpTestCase
         yield 'non-base64 data URI' => ['data:image/png,notbase64'];
     }
 
+    #[DoesNotPerformAssertions]
     public function testANullListPasses(): void
     {
-        $this->expectNotToPerformAssertions();
-
         IconSrcValidator::validate(null, 'tool');
     }
 

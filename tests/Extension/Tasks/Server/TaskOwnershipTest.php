@@ -156,19 +156,19 @@ final class TaskOwnershipTest extends AbstractMcpTestCase
         )->taskId;
         $scopes = null === $declared ? null : new OperationScopes(tools: ['delete' => $declared]);
 
-        if ($allowed) {
-            $this->expectNotToPerformAssertions();
-        } else {
+        if (! $allowed) {
             $this->expectException(InvalidParamsException::class);
             $this->expectExceptionMessageIs('"params.taskId" does not name a known task.');
         }
 
-        TaskOwnership::findTask(
+        $record = TaskOwnership::findTask(
             $store,
             $this->buildContext($this->buildToken('alice', 'client-1', $held)),
             $taskId,
             $scopes,
         );
+
+        self::assertSame($taskId, $record->taskId);
     }
 
     /**

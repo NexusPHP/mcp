@@ -17,6 +17,7 @@ use Nexus\Mcp\Extension\Skills\Frontmatter;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -234,10 +235,9 @@ final class FrontmatterTest extends AbstractMcpTestCase
      * @param array{name: non-empty-string, description: non-empty-string, ...<string, mixed>} $frontmatter
      */
     #[DataProvider('provideVerifyConformanceAcceptsTheAgentSkillsLimitsCases')]
+    #[DoesNotPerformAssertions]
     public function testVerifyConformanceAcceptsTheAgentSkillsLimits(array $frontmatter): void
     {
-        $this->expectNotToPerformAssertions();
-
         Frontmatter::verifyConformance($frontmatter);
     }
 

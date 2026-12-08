@@ -44,6 +44,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\ArrayLogger;
 use Nexus\Mcp\Tests\Fixtures\Core\Schema\RequestMetaObjectFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use Psr\Log\LoggerInterface;
@@ -927,6 +928,7 @@ final class LineDuplexTest extends AbstractMcpTestCase
         self::assertSame(['drain:start', 'drain:end', 'owner:returned', 'main:returned'], $events);
     }
 
+    #[DoesNotPerformAssertions]
     public function testCloseStillReturnsWhenSideChannelFailureLoggerThrows(): void
     {
         $previousHandler = EventLoop::getErrorHandler();
@@ -947,8 +949,6 @@ final class LineDuplexTest extends AbstractMcpTestCase
             );
 
             $duplex->close();
-
-            $this->expectNotToPerformAssertions();
         } finally {
             EventLoop::setErrorHandler($previousHandler);
         }

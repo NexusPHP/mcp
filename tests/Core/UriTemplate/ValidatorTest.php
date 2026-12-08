@@ -17,6 +17,7 @@ use Nexus\Mcp\Core\UriTemplate\Validator;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -28,10 +29,9 @@ use PHPUnit\Framework\Attributes\Group;
 final class ValidatorTest extends AbstractMcpTestCase
 {
     #[DataProvider('provideAcceptsMatchableTemplateCases')]
+    #[DoesNotPerformAssertions]
     public function testAcceptsMatchableTemplate(string $template): void
     {
-        $this->expectNotToPerformAssertions();
-
         Validator::validate($template, 'ResourceTemplate');
     }
 
@@ -137,10 +137,9 @@ final class ValidatorTest extends AbstractMcpTestCase
      * @param non-empty-string $uriTemplate
      */
     #[DataProvider('provideValidateShapeAcceptsValidUriTemplateCases')]
+    #[DoesNotPerformAssertions]
     public function testValidateShapeAcceptsValidUriTemplate(string $uriTemplate): void
     {
-        $this->expectNotToPerformAssertions();
-
         Validator::validateShape($uriTemplate, 'resource template "uriTemplate"');
     }
 

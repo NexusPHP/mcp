@@ -36,6 +36,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\Handler\RecordingSender;
 use Nexus\Mcp\Tests\Fixtures\Core\Schema\RequestMetaObjectFactory;
 use Nexus\Mcp\Tests\Fixtures\Core\Transport\RecordingTransport;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use Psr\Log\LogLevel;
 use Revolt\EventLoop;
@@ -190,6 +191,7 @@ final class ServerTest extends AbstractMcpTestCase
         self::assertSame([], $shutdown[0]['context']);
     }
 
+    #[DoesNotPerformAssertions]
     public function testTransportCloseIsIdempotent(): void
     {
         $transport = new RecordingTransport();
@@ -205,9 +207,9 @@ final class ServerTest extends AbstractMcpTestCase
         });
 
         $serverRun->await();
-        $this->expectNotToPerformAssertions();
     }
 
+    #[DoesNotPerformAssertions]
     public function testCloseListenerFiringMoreThanOnceDoesNotCrashTheLoop(): void
     {
         $transport = new RecordingTransport();
@@ -223,7 +225,6 @@ final class ServerTest extends AbstractMcpTestCase
         });
 
         $serverRun->await();
-        $this->expectNotToPerformAssertions();
     }
 
     public function testRunDrainsInFlightDispatchBeforeTransportFullyCloses(): void

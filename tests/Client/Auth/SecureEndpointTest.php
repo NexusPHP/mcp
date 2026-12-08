@@ -19,6 +19,7 @@ use Nexus\Mcp\Client\Exception\UntrustedAuthorizationMetadataException;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -30,10 +31,9 @@ use PHPUnit\Framework\Attributes\Group;
 final class SecureEndpointTest extends AbstractMcpTestCase
 {
     #[DataProvider('provideAcceptedUrlsCases')]
+    #[DoesNotPerformAssertions]
     public function testAcceptedUrls(string $url): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new SecureEndpoint())->verifyRedirectUri($url);
     }
 
@@ -167,10 +167,9 @@ final class SecureEndpointTest extends AbstractMcpTestCase
     }
 
     #[DataProvider('provideAnUnambiguousHostIsAcceptedCases')]
+    #[DoesNotPerformAssertions]
     public function testAnUnambiguousHostIsAccepted(string $url): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new SecureEndpoint())->verifyAuthorizationServerUrl($url, 'token endpoint');
     }
 
@@ -193,10 +192,9 @@ final class SecureEndpointTest extends AbstractMcpTestCase
     }
 
     #[DataProvider('provideAnAuthorizationServerUrlOverHttpsIsAcceptedCases')]
+    #[DoesNotPerformAssertions]
     public function testAnAuthorizationServerUrlOverHttpsIsAccepted(string $url): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new SecureEndpoint())->verifyAuthorizationServerUrl($url, 'token endpoint');
     }
 
@@ -251,10 +249,9 @@ final class SecureEndpointTest extends AbstractMcpTestCase
     }
 
     #[DataProvider('provideAnAuthorizationServerUrlOverCleartextLoopbackIsAcceptedWhenOptedInCases')]
+    #[DoesNotPerformAssertions]
     public function testAnAuthorizationServerUrlOverCleartextLoopbackIsAcceptedWhenOptedIn(string $url): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new SecureEndpoint(allowLoopback: true))->verifyAuthorizationServerUrl($url, 'token endpoint');
     }
 
@@ -345,10 +342,9 @@ final class SecureEndpointTest extends AbstractMcpTestCase
         (new SecureEndpoint())->verifyAuthorizationServerUrl('ftp://'.str_repeat('a', 300)."\x1b", 'token endpoint');
     }
 
+    #[DoesNotPerformAssertions]
     public function testAnHttpsMetadataDocumentUrlWithAPathIsAccepted(): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new SecureEndpoint())->verifyClientIdMetadataDocumentUrl('https://app.example.com/oauth/client.json');
     }
 

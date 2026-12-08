@@ -45,6 +45,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\Handler\ClosureRequestHandler;
 use Nexus\Mcp\Tests\Fixtures\Core\Handler\RecordingSender;
 use Nexus\Mcp\Tests\Fixtures\Core\Schema\RequestMetaObjectFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 use function Amp\delay;
@@ -67,10 +68,9 @@ final class TasksServerExtensionTest extends AbstractMcpTestCase
         self::assertSame([], $extension->getNotificationHandlers());
     }
 
+    #[DoesNotPerformAssertions]
     public function testAcceptsAZeroDefaultTtlAndPollInterval(): void
     {
-        $this->expectNotToPerformAssertions();
-
         new TasksServerExtension(defaultTtlMs: 0, defaultPollIntervalMs: 0);
     }
 
@@ -227,6 +227,7 @@ final class TasksServerExtensionTest extends AbstractMcpTestCase
         }
     }
 
+    #[DoesNotPerformAssertions]
     public function testRegistersOnAServerBuilderWithATaskCapableTool(): void
     {
         $builder = (new ServerBuilder())
@@ -242,7 +243,6 @@ final class TasksServerExtensionTest extends AbstractMcpTestCase
             ))
         ;
 
-        $this->expectNotToPerformAssertions();
         $builder->build();
     }
 }

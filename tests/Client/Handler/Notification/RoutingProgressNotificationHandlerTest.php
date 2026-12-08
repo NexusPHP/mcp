@@ -22,6 +22,7 @@ use Nexus\Mcp\Core\Schema\ProgressToken;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use Nexus\Mcp\Tests\Fixtures\Core\Handler\ClosureNotificationHandler;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -70,10 +71,9 @@ final class RoutingProgressNotificationHandlerTest extends AbstractMcpTestCase
         self::assertSame($notification, $delivered);
     }
 
+    #[DoesNotPerformAssertions]
     public function testUnmatchedTokenWithoutFallbackIsANoOp(): void
     {
-        $this->expectNotToPerformAssertions();
-
         $handler = new RoutingProgressNotificationHandler(new ProgressListenerRegistry());
         $handler->handle($this->buildProgressNotification('orphan', 1.0));
     }

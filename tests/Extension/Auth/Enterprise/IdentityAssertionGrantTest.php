@@ -46,6 +46,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\ArrayLogger;
 use Nexus\Mcp\Tests\Fixtures\Core\EcPrivateKey;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use Psr\Log\LogLevel;
 
@@ -232,10 +233,9 @@ final class IdentityAssertionGrantTest extends AbstractMcpTestCase
     }
 
     #[DataProvider('provideAnIdpCredentialBoundToAnotherIssuerIsRefusedCases')]
+    #[DoesNotPerformAssertions]
     public function testAnIdpCredentialBoundToTheIdpIssuerIsAccepted(string $kind): void
     {
-        $this->expectNotToPerformAssertions();
-
         new IdentityAssertionGrant(
             self::IDP_ENDPOINT,
             $this->buildProvider(),
@@ -536,10 +536,9 @@ final class IdentityAssertionGrantTest extends AbstractMcpTestCase
         new IdentityAssertionGrant('http://idp.example.com/token', $this->buildProvider());
     }
 
+    #[DoesNotPerformAssertions]
     public function testACleartextLoopbackIdpEndpointIsAdmittedOnlyByOptingIn(): void
     {
-        $this->expectNotToPerformAssertions();
-
         new IdentityAssertionGrant('http://127.0.0.1:1/token', $this->buildProvider(), allowInsecureLoopback: true);
     }
 

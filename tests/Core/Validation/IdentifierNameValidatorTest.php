@@ -17,6 +17,7 @@ use Nexus\Mcp\Core\Validation\IdentifierNameValidator;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -31,10 +32,9 @@ final class IdentifierNameValidatorTest extends AbstractMcpTestCase
      * @param non-empty-string $name
      */
     #[DataProvider('provideAcceptsValidNameCases')]
+    #[DoesNotPerformAssertions]
     public function testAcceptsValidName(string $name): void
     {
-        $this->expectNotToPerformAssertions();
-
         IdentifierNameValidator::validate($name, 'resource "name"');
     }
 

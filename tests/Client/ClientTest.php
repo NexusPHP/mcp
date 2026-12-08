@@ -92,6 +92,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\TestRequest;
 use Nexus\Mcp\Tests\Fixtures\Core\Transport\RecordingTransport;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use Psr\Log\LogLevel;
 use Revolt\EventLoop;
@@ -192,13 +193,12 @@ final class ClientTest extends AbstractMcpTestCase
         $call->await();
     }
 
+    #[DoesNotPerformAssertions]
     public function testDisconnectIsANoOpWhenNotConnected(): void
     {
         $client = (new ClientBuilder())->setClientInfo('demo', '1.0.0')->build();
 
         $client->disconnect();
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testSendRequestBeforeConnectThrowsLogicException(): void
@@ -2476,6 +2476,7 @@ final class ClientTest extends AbstractMcpTestCase
         );
     }
 
+    #[DoesNotPerformAssertions]
     public function testARefusedSubscriptionDoesNotCrashTheLoopWhenNobodyAwaits(): void
     {
         $client = (new ClientBuilder())
@@ -2497,8 +2498,6 @@ final class ClientTest extends AbstractMcpTestCase
         unset($stream);
         gc_collect_cycles();
         EventLoop::run();
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testAServerEndedStreamReleasesItsNotificationRoute(): void

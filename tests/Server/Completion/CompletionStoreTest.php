@@ -25,6 +25,7 @@ use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use Nexus\Mcp\Tests\Fixtures\Core\Handler\RecordingSender;
 use Nexus\Mcp\Tests\Fixtures\Core\Schema\RequestMetaObjectFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -249,6 +250,7 @@ final class CompletionStoreTest extends AbstractMcpTestCase
         new CompletionStore(templateCompletions: ['' => []]);
     }
 
+    #[DoesNotPerformAssertions]
     public function testAnIntegerTemplateKeyIsAcceptedAsItsStringForm(): void
     {
         new CompletionStore(templateCompletions: [
@@ -256,8 +258,6 @@ final class CompletionStoreTest extends AbstractMcpTestCase
                 'path' => static fn(): CompleteResult => new CompleteResult(completion: ['values' => ['one']]),
             ],
         ]);
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testConstructorRejectsAnEmptyArgumentKey(): void

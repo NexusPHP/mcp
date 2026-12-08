@@ -17,6 +17,7 @@ use Nexus\Mcp\Extension\Auth\ClientCredentials\ClientCredentialsServerExtension;
 use Nexus\Mcp\Server\ServerBuilder;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -39,10 +40,9 @@ final class ClientCredentialsServerExtensionTest extends AbstractMcpTestCase
         self::assertSame([], $extension->getNotificationHandlers());
     }
 
+    #[DoesNotPerformAssertions]
     public function testBuildsWithNoMethodsOfItsOwn(): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new ServerBuilder())
             ->setServerInfo('demo', '1.0.0')
             ->enableExtension(new ClientCredentialsServerExtension())

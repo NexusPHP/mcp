@@ -20,6 +20,7 @@ use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use Nexus\Mcp\Tests\Fixtures\Core\ArrayLogger;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use Psr\Log\LogLevel;
 
@@ -198,16 +199,16 @@ final class TransportEventsTest extends AbstractMcpTestCase
         yield 'error' => ['error', 'an'];
     }
 
+    #[DoesNotPerformAssertions]
     public function testOnChangeIsOptional(): void
     {
         $events = new TransportEvents();
 
         $events->onMessage(static function (): void {})->dispose();
         $events->onClose(static function (): void {})->dispose();
-
-        $this->expectNotToPerformAssertions();
     }
 
+    #[DoesNotPerformAssertions]
     public function testEmitWithNoRegisteredListenersIsANoOp(): void
     {
         $events = new TransportEvents();
@@ -216,8 +217,6 @@ final class TransportEventsTest extends AbstractMcpTestCase
         $events->emitError(new \RuntimeException('x'));
         $events->emitDrain();
         $events->emitClose();
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testEmitSnapshotsListenerListSoMidEmitRegistrationsRunOnTheNextEmit(): void

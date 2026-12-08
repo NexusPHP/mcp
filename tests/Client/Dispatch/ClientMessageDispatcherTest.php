@@ -58,6 +58,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\Schema\RequestMetaObjectFactory;
 use Nexus\Mcp\Tests\Fixtures\Core\TestRequest;
 use Nexus\Mcp\Tests\Fixtures\Core\Transport\RecordingTransport;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use Psr\Log\LogLevel;
 
@@ -1159,14 +1160,13 @@ final class ClientMessageDispatcherTest extends AbstractMcpTestCase
         self::assertSame(99, $captured['requestId']);
     }
 
+    #[DoesNotPerformAssertions]
     public function testFlushPendingWithNothingScheduledIsANoOp(): void
     {
         $outbound = new PendingOutboundRequests();
         $dispatcher = $this->buildDispatcher($outbound);
 
         $dispatcher->flushPending();
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testFlushPendingDrainsAnInFlightRequestDispatchBeforeReturning(): void
@@ -1320,13 +1320,12 @@ final class ClientMessageDispatcherTest extends AbstractMcpTestCase
         self::assertSame(['method' => 'tests/test-request'], $matches[0]['context']);
     }
 
+    #[DoesNotPerformAssertions]
     public function testCancellingAnIdThatIsNotInFlightIsHarmless(): void
     {
         $dispatcher = $this->buildDispatcher(new PendingOutboundRequests());
 
         $dispatcher->cancelRequest(new RequestId(id: 'never-claimed'));
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testASubscriptionTaggedNotificationGoesToItsStreamNotTheMethodHandler(): void

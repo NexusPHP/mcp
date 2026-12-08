@@ -17,6 +17,7 @@ use Nexus\Mcp\Core\Schema\Tool\ToolAnnotations;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -80,10 +81,9 @@ final class ToolAnnotationsTest extends AbstractMcpTestCase
         self::assertSame($data, ToolAnnotations::fromArray($data)->toArray());
     }
 
+    #[DoesNotPerformAssertions]
     public function testConstructorAllowsReadOnlyAloneOrWithOpenWorld(): void
     {
-        $this->expectNotToPerformAssertions();
-
         new ToolAnnotations(readOnlyHint: true);
         new ToolAnnotations(readOnlyHint: true, openWorldHint: true);
     }

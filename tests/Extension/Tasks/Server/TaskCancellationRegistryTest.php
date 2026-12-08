@@ -16,6 +16,7 @@ namespace Nexus\Mcp\Tests\Extension\Tasks\Server;
 use Nexus\Mcp\Extension\Tasks\Server\TaskCancellationRegistry;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -38,10 +39,9 @@ final class TaskCancellationRegistryTest extends AbstractMcpTestCase
         self::assertTrue($token->isRequested());
     }
 
+    #[DoesNotPerformAssertions]
     public function testCancelOfAnUnknownTaskIsANoOp(): void
     {
-        $this->expectNotToPerformAssertions();
-
         (new TaskCancellationRegistry())->cancel('missing');
     }
 

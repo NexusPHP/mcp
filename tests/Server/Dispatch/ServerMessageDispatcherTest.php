@@ -71,6 +71,7 @@ use Nexus\Mcp\Tests\Fixtures\Core\TestRequest;
 use Nexus\Mcp\Tests\Fixtures\Core\Transport\RecordingTransport;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use Psr\Log\LogLevel;
 
@@ -2036,13 +2037,12 @@ final class ServerMessageDispatcherTest extends AbstractMcpTestCase
         self::assertSame([], $transport->sent);
     }
 
+    #[DoesNotPerformAssertions]
     public function testFlushPendingWithNothingScheduledIsANoOp(): void
     {
         $dispatcher = $this->buildDispatcher();
 
         $dispatcher->flushPending();
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testFlushPendingDrainsAnInFlightRequestDispatchBeforeReturning(): void

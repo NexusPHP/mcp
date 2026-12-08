@@ -18,6 +18,7 @@ use Nexus\Mcp\Core\Validation\SuggestedDependencyGuard;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use Nexus\Mcp\Tests\Fixtures\Core\Validation\StubPackageBackedConsumer;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -28,10 +29,9 @@ use PHPUnit\Framework\Attributes\Group;
 #[Group('core-tests')]
 final class SuggestedDependencyGuardTest extends AbstractMcpTestCase
 {
+    #[DoesNotPerformAssertions]
     public function testAnInstalledPackagePassesSilently(): void
     {
-        $this->expectNotToPerformAssertions();
-
         SuggestedDependencyGuard::verify(StubPackageBackedConsumer::class, \stdClass::class, 'acme/jwt', '^1.0');
     }
 
@@ -55,10 +55,9 @@ final class SuggestedDependencyGuardTest extends AbstractMcpTestCase
         SuggestedDependencyGuard::verify(StubPackageBackedConsumer::class, 'Acme\Jwt\DoesNotExist', 'acme/jwt');
     }
 
+    #[DoesNotPerformAssertions]
     public function testALoadedExtensionPassesSilently(): void
     {
-        $this->expectNotToPerformAssertions();
-
         SuggestedDependencyGuard::verifyExtension(StubPackageBackedConsumer::class, 'json');
     }
 

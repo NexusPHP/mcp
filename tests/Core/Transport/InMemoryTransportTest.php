@@ -24,6 +24,7 @@ use Nexus\Mcp\Core\Transport\InMemoryTransport;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use Nexus\Mcp\Tests\Fixtures\Core\Schema\RequestMetaObjectFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 use function Amp\async;
@@ -398,14 +399,13 @@ final class InMemoryTransportTest extends AbstractMcpTestCase
         self::assertFalse($closed);
     }
 
+    #[DoesNotPerformAssertions]
     public function testOnErrorReturnsSubscriptionEvenThoughNoErrorsAreEverFired(): void
     {
         [$a] = InMemoryTransport::createPair();
 
         $subscription = $a->onError(static function (): void {});
         $subscription->dispose();
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testDrainListenerFiresBeforeCloseListenerOnClose(): void
