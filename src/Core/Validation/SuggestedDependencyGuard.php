@@ -17,8 +17,6 @@ use Nexus\Mcp\Core\Exception\LogicException;
 
 /**
  * Verifies a suggested package is installed before the class that needs it does any work.
- *
- * @internal
  */
 final class SuggestedDependencyGuard
 {

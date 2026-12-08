@@ -8,6 +8,11 @@ in `0.x`, minor releases may include breaking changes.
 
 ## [Unreleased](https://github.com/NexusPHP/mcp/commits/1.x)
 
+### Added
+
+- `SuggestedDependencyGuard` is public, so a consumer class can refuse to run without a suggested package or PHP
+  extension, with an install hint.
+
 ### Fixed
 
 - A hex, octal or binary integer literal in a `@param` type, such as `0x1F` or `int<0, 0o17>`, reaches the input
