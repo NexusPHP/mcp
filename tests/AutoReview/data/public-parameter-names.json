@@ -1726,6 +1726,18 @@
             "headers"
         ]
     },
+    "Nexus\\Mcp\\Core\\Validation\\SuggestedDependencyGuard": {
+        "verify": [
+            "consumer",
+            "class",
+            "package",
+            "constraint"
+        ],
+        "verifyExtension": [
+            "consumer",
+            "extension"
+        ]
+    },
     "Nexus\\Mcp\\Extension\\Apps\\Client\\AppClient": {
         "__construct": [
             "client",
