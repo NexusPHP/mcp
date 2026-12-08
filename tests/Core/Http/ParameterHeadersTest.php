@@ -192,8 +192,6 @@ final class ParameterHeadersTest extends AbstractMcpTestCase
 
         yield 'absent argument expects no header' => [[$region], [], []];
 
-        yield 'non-primitive argument expects no header' => [[$region], ['region' => ['a']], []];
-
         yield 'integer matched as a string' => [[$count], ['count' => 42], ['mcp-param-count' => '42']];
 
         yield 'integer matched numerically against a decimal header' => [
@@ -282,6 +280,10 @@ final class ParameterHeadersTest extends AbstractMcpTestCase
             ['region' => ['a']],
             ['mcp-param-region' => 'a'],
         ];
+
+        yield 'header absent while the body carries a list' => [[$region], ['region' => ['a']], []];
+
+        yield 'header absent while the body carries an object' => [[$region], ['region' => ['nested' => 'a']], []];
 
         yield 'header present while the body argument is a fractional float' => [
             [$count],

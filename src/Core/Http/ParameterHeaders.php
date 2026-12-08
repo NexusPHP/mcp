@@ -82,7 +82,7 @@ final readonly class ParameterHeaders
             $bodyString = $this->stringifyPrimitive($bodyValue);
 
             if (! \array_key_exists($key, $headers)) {
-                if (null === $bodyString || $this->exceedsSafeInteger($bodyValue)) {
+                if (! \is_array($bodyValue) && (null === $bodyString || $this->exceedsSafeInteger($bodyValue))) {
                     continue;
                 }
 

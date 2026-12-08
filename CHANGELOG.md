@@ -13,6 +13,8 @@ in `0.x`, minor releases may include breaking changes.
 - A hex, octal or binary integer literal in a `@param` type, such as `0x1F` or `int<0, 0o17>`, reaches the input
   schema as its value. Previously, it could reach it as `0` or as a misread decimal. Requires
   `phpstan/phpdoc-parser` 2.4.2 or later.
+- A `tools/call` whose argument bound by `x-mcp-header` is an object or array, with no `Mcp-Param-{Name}` header, is
+  rejected with `HeaderMismatch`. Previously, the header check let it through.
 
 ## [v1.5.1](https://github.com/NexusPHP/mcp/compare/v1.5.0...v1.5.1) - 2026-11-16
 
