@@ -51,6 +51,18 @@ unmodelled until ratified.
   alongside the tool, prompt, or resource, and the builder hands the assembled map to the middleware, so
   a scope can neither outlive the thing it guards nor miss it.
 
+## Observability
+
+- [ ] **Built-in OpenTelemetry instrumentation.** `Client` and `Server` emit a span and a duration metric
+  for every request and notification in both directions, following the
+  [MCP semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md).
+  The W3C trace context rides in `params._meta` per SEP-414: injected on send, and continued on receipt.
+  Today a client injects it by hand through `setMetaExtrasFactory()`, and nothing extracts it.
+  `open-telemetry/api` stays a suggested dependency, a no-op until the application registers an SDK, and
+  each builder takes an opt-out for applications that trace MCP themselves. Tool arguments, results and
+  prompt arguments are never recorded, and metric attributes stay low-cardinality. The hook sits in the
+  dispatchers, since `RequestHandlerDecoratorInterface` wraps server-side specification requests alone.
+
 ## Language compatibility
 
 The SDK targets **PHP 8.3** minimum, the oldest release still receiving security fixes, and uses the
