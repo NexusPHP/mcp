@@ -28,6 +28,7 @@ use Nexus\Mcp\Server\ServerContext;
 use Nexus\Mcp\Server\Tool\ClosureToolExecutor;
 use Nexus\Mcp\Server\Tool\ToolEntry;
 use Nexus\Mcp\Server\Tool\ToolStore;
+use Nexus\Mcp\Server\Validation\OpisSchemaValidator;
 use Nexus\Mcp\Tests\AbstractMcpTestCase;
 use Nexus\Mcp\Tests\Fixtures\Core\Handler\RecordingSender;
 use Nexus\Mcp\Tests\Fixtures\Core\Schema\RequestMetaObjectFactory;
@@ -382,47 +383,115 @@ final class ToolStoreTest extends AbstractMcpTestCase
         self::assertSame($result, $store->call('report', null, $this->makeContext()));
     }
 
-    public function testCallAcceptsEmptyStructuredContentAsEmptyObject(): void
+    /**
+     * @param array<string, mixed> $outputSchema
+     */
+    #[DataProvider('provideCallKeepsEmptyStructuredContentAsAnArrayCases')]
+    public function testCallKeepsEmptyStructuredContentAsAnArray(array $outputSchema): void
     {
         $result = new CallToolResult(content: [], structuredContent: []);
         $store = new ToolStore([
             'report' => new ToolEntry(
-                new Tool(name: 'report', inputSchema: ['type' => 'object'], outputSchema: ['type' => 'object']),
+                new Tool(name: 'report', inputSchema: ['type' => 'object'], outputSchema: $outputSchema),
                 $this->makeExecutorReturning($result),
             ),
         ]);
 
-        self::assertSame($result, $store->call('report', null, $this->makeContext()));
+        $returned = $store->call('report', null, $this->makeContext());
+
+        self::assertSame($result, $returned);
+        self::assertSerialisedStructuredContentConforms($returned, $outputSchema);
     }
 
-    public function testCallAcceptsEmptyStructuredContentAsAnEmptyArray(): void
+    /**
+     * @return iterable<string, array{array<string, mixed>}>
+     */
+    public static function provideCallKeepsEmptyStructuredContentAsAnArrayCases(): iterable
     {
-        $result = new CallToolResult(content: [], structuredContent: []);
-        $store = new ToolStore([
-            'report' => new ToolEntry(
-                new Tool(name: 'report', inputSchema: ['type' => 'object'], outputSchema: ['type' => 'array']),
-                $this->makeExecutorReturning($result),
-            ),
-        ]);
+        yield 'array type' => [['type' => 'array']];
 
-        self::assertSame($result, $store->call('report', null, $this->makeContext()));
+        yield 'array or object type' => [['type' => ['array', 'object']]];
+
+        yield 'no type' => [['properties' => ['count' => ['type' => 'integer']]]];
+
+        yield '$defs' => [['$ref' => '#/$defs/List', '$defs' => ['List' => ['type' => 'array']]]];
+
+        yield 'definitions' => [['$ref' => '#/definitions/List', 'definitions' => ['List' => ['type' => 'array']]]];
+
+        yield 'type union' => [['$ref' => '#/$defs/List', '$defs' => ['List' => ['type' => ['array', 'null']]]]];
+
+        yield 'escaped definition name' => [['$ref' => '#/$defs/a~1b', '$defs' => ['a/b' => ['type' => 'array']]]];
+
+        yield 'reference chain' => [[
+            '$ref' => '#/$defs/Alias',
+            '$defs' => ['Alias' => ['$ref' => '#/$defs/List'], 'List' => ['type' => 'array']],
+        ]];
     }
 
-    public function testCallReadsEmptyStructuredContentAsAnObjectForATypeUnionWithoutArray(): void
+    public function testCallReportsTheObjectReadingWhenEmptyStructuredContentFailsBothReadings(): void
     {
-        $result = new CallToolResult(content: [], structuredContent: []);
         $store = new ToolStore([
             'report' => new ToolEntry(
                 new Tool(
                     name: 'report',
                     inputSchema: ['type' => 'object'],
-                    outputSchema: ['type' => ['object', 'null']],
+                    outputSchema: ['type' => 'object', 'required' => ['count']],
                 ),
-                $this->makeExecutorReturning($result),
+                $this->makeExecutorReturning(new CallToolResult(content: [], structuredContent: [])),
             ),
         ]);
 
-        self::assertSame($result, $store->call('report', null, $this->makeContext()));
+        $this->expectException(ToolOutputValidationException::class);
+        $this->expectExceptionMessageIs(
+            'Tool "report" returned structuredContent that does not conform to its outputSchema: missing the required "count" key.',
+        );
+
+        $store->call('report', null, $this->makeContext());
+    }
+
+    /**
+     * @param array<string, mixed> $outputSchema
+     */
+    #[DataProvider('provideCallSendsEmptyStructuredContentAsAnObjectCases')]
+    public function testCallSendsEmptyStructuredContentAsAnObject(array $outputSchema): void
+    {
+        $store = new ToolStore([
+            'report' => new ToolEntry(
+                new Tool(name: 'report', inputSchema: ['type' => 'object'], outputSchema: $outputSchema),
+                $this->makeExecutorReturning(new CallToolResult(
+                    content: [new TextContent(text: 'done')],
+                    structuredContent: [],
+                    isError: false,
+                )),
+            ),
+        ]);
+
+        $returned = $store->call('report', null, $this->makeContext());
+
+        self::assertSame(
+            '{"resultType":"complete","content":[{"text":"done","type":"text"}],"structuredContent":{},"isError":false}',
+            json_encode($returned, \JSON_THROW_ON_ERROR),
+        );
+        self::assertSerialisedStructuredContentConforms($returned, $outputSchema);
+    }
+
+    /**
+     * @return iterable<string, array{array<string, mixed>}>
+     */
+    public static function provideCallSendsEmptyStructuredContentAsAnObjectCases(): iterable
+    {
+        yield 'object type' => [['type' => 'object']];
+
+        yield 'object or null type' => [['type' => ['object', 'null']]];
+
+        yield 'array or object type refusing an empty array' => [['type' => ['array', 'object'], 'minItems' => 1]];
+
+        yield 'an object definition' => [['$ref' => '#/$defs/Report', '$defs' => ['Report' => ['type' => 'object']]]];
+
+        yield 'an object definition beside an array one' => [[
+            '$ref' => '#/$defs/Report',
+            '$defs' => ['Report' => ['type' => 'object'], 'List' => ['type' => 'array']],
+        ]];
     }
 
     public function testCallSkipsOutputValidationForAnInputRequiredResult(): void
@@ -673,6 +742,17 @@ final class ToolStoreTest extends AbstractMcpTestCase
             'Invalid arguments for tool "search": missing the required "q\x07" key.',
             $this->readToolError($store->call('search', [], $this->makeContext())),
         );
+    }
+
+    /**
+     * @param array<string, mixed> $outputSchema
+     */
+    private static function assertSerialisedStructuredContentConforms(mixed $result, array $outputSchema): void
+    {
+        $wire = json_decode(json_encode($result, \JSON_THROW_ON_ERROR), flags: \JSON_THROW_ON_ERROR);
+
+        self::assertInstanceOf(\stdClass::class, $wire);
+        self::assertSame([], (new OpisSchemaValidator())->validate($wire->structuredContent, $outputSchema));
     }
 
     private function readToolError(CallToolResult|InputRequiredResult $result): string

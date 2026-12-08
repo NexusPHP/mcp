@@ -15,6 +15,9 @@ in `0.x`, minor releases may include breaking changes.
   `phpstan/phpdoc-parser` 2.4.2 or later.
 - A `tools/call` whose argument bound by `x-mcp-header` is an object or array, with no `Mcp-Param-{Name}` header, is
   rejected with `HeaderMismatch`. Previously, the header check let it through.
+- An empty `structuredContent` passes output validation whenever the `outputSchema` accepts an empty array, such as
+  through a root `$ref`, and is sent as `{}` when only an empty object conforms. Previously, it was validated as an
+  empty object unless the root declared `type: array`, and was sent as `[]` regardless.
 
 ## [v1.5.1](https://github.com/NexusPHP/mcp/compare/v1.5.0...v1.5.1) - 2026-11-16
 
