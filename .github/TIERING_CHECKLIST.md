@@ -24,7 +24,7 @@ The published governance page ([`docs/community/sdk-tiers.mdx`](https://github.c
 
 This is the single source of truth for measured standing. Every requirement below links here rather than restating a number.
 
-**Referee**: `@modelcontextprotocol/conformance@0.2.0-alpha.12`, pinned in [`conformance/run-server.sh`](../conformance/run-server.sh) and [`conformance/run-client.sh`](../conformance/run-client.sh). **Spec**: `2026-07-28`.
+**Referee**: `@modelcontextprotocol/conformance@0.2.0`, pinned in [`conformance/run-server.sh`](../conformance/run-server.sh) and [`conformance/run-client.sh`](../conformance/run-client.sh). **Spec**: `2026-07-28`.
 
 Two measurements answer different questions, and conflating them is what makes tier numbers look inconsistent:
 
@@ -250,7 +250,7 @@ Reproduce with `composer conformance:server`, `composer conformance:client`, the
 `tier-check` runs from the pinned referee, so the assessment needs no source checkout. Boot `php conformance/server.php` first.
 
 ```bash
-GITHUB_TOKEN="$(gh auth token)" npx -y @modelcontextprotocol/conformance@0.2.0-alpha.10 tier-check \
+GITHUB_TOKEN="$(gh auth token)" npx -y @modelcontextprotocol/conformance@0.2.0 tier-check \
   --repo NexusPHP/mcp \
   --conformance-server-url http://127.0.0.1:3000/mcp \
   --client-cmd "php conformance/client.php" \

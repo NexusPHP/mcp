@@ -53,13 +53,11 @@ jobs:
       - name: Install dependencies
         run: composer update --ansi
 
-      # The `alpha` tag, not `latest`: npm's `latest` still points at the older 0.1.x
-      # line, which predates every 2026-07-28 scenario. Resolving it to a concrete
-      # version here keeps the run reproducible and names it in the log.
+      # Resolving the tag to a concrete version keeps the run reproducible and names it in the log.
       - name: Resolve the newest referee
         id: referee
         run: |
-          VERSION="$(npm view @modelcontextprotocol/conformance@alpha version)"
+          VERSION="$(npm view @modelcontextprotocol/conformance@latest version)"
           PINNED="$(sed -n 's/^CONFORMANCE_VERSION=.*:-\(.*\)}"$/\1/p' conformance/run-server.sh)"
 
           if [ -z "${PINNED}" ]; then
