@@ -206,6 +206,25 @@ final class ReflectedCompletionProviderTest extends AbstractMcpTestCase
         self::assertSame(['eu/none'], $result->completion['values']);
     }
 
+    public function testANonNullableArrayParameterReceivesTheContextArguments(): void
+    {
+        $source = new class {
+            /**
+             * @param array<string, string> $others
+             *
+             * @return list<string>
+             */
+            public function complete(string $value, array $others): array
+            {
+                return [$value.'/'.implode(',', $others)];
+            }
+        };
+
+        $result = $this->buildProvider($source)->complete('eu', ['country' => 'DE'], $this->makeContext());
+
+        self::assertSame(['eu/DE'], $result->completion['values']);
+    }
+
     private function buildProvider(object $source): ReflectedCompletionProvider
     {
         return new ReflectedCompletionProvider($source, new \ReflectionMethod($source, 'complete'));

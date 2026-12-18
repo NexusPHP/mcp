@@ -562,6 +562,42 @@ final class StreamableHttpClientTransportTest extends AbstractMcpTestCase
         $transport->close();
     }
 
+    public function testAnExchangeFinishingDoesNotUntrackALaterExchangeSharingItsId(): void
+    {
+        $later = ['jsonrpc' => '2.0', 'method' => 'notifications/tools/list_changed', 'params' => []];
+        $releaseFirst = new DeferredFuture();
+        $resumeSecond = new DeferredFuture();
+        $http = (new RecordingHttpClient())
+            ->willAnswerJson($this->buildResultEnvelope(), gate: $releaseFirst->getFuture())
+            ->willAnswerOpenStream(
+                [$this->frame($this->buildResultEnvelope())],
+                $resumeSecond->getFuture(),
+                [$this->frame($later)],
+            )
+        ;
+        $transport = $this->makeTransport($http);
+        $received = $this->captureMessages($transport);
+
+        $transport->send($this->discoverRequest(id: 1));
+        $transport->send($this->discoverRequest(id: 1));
+        delay(0.05);
+
+        $releaseFirst->complete();
+        delay(0.05);
+
+        $transport->abort(new RequestId(id: 1));
+        $resumeSecond->complete();
+        delay(0.05);
+
+        self::assertSame(
+            [$this->buildResultEnvelope(), $this->buildResultEnvelope()],
+            $received->envelopes,
+            'The first exchange finishing must leave the second abortable.',
+        );
+
+        $transport->close();
+    }
+
     public function testAThrowingErrorListenerDoesNotWedgeTheTransport(): void
     {
         $http = (new RecordingHttpClient())
