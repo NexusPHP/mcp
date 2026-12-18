@@ -201,6 +201,78 @@ final class AuthorizationCodeGrantStrategyTest extends AbstractMcpTestCase
         self::assertSame('consent', $this->readQuery($redirect->url)['prompt'] ?? null);
     }
 
+    #[DataProvider('provideTheConsentPromptMergesWithThePromptTheEndpointAlreadyCarriesCases')]
+    public function testTheConsentPromptMergesWithThePromptTheEndpointAlreadyCarries(string $query, string $expected): void
+    {
+        $redirect = $this->authorize(
+            new ScopeSet(['offline_access']),
+            'https://auth.example.com/authorize?'.$query,
+        );
+
+        self::assertSame($expected, $this->readQuery($redirect->url)['prompt'] ?? null);
+        self::assertSame(1, substr_count($redirect->url, 'prompt='));
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideTheConsentPromptMergesWithThePromptTheEndpointAlreadyCarriesCases(): iterable
+    {
+        yield 'login' => ['prompt=login', 'login consent'];
+
+        yield 'select_account' => ['prompt=select_account', 'select_account consent'];
+
+        yield 'plus-delimited list' => ['prompt=login+select_account', 'login select_account consent'];
+
+        yield 'percent-encoded delimiter' => ['prompt=login%20select_account', 'login select_account consent'];
+
+        yield 'consent already present' => ['prompt=consent', 'consent'];
+
+        yield 'none is dropped' => ['prompt=none', 'consent'];
+
+        yield 'none among others is dropped' => ['prompt=none+login', 'login consent'];
+
+        yield 'repeated prompt parameters' => ['prompt=login&prompt=select_account', 'login select_account consent'];
+
+        yield 'percent-encoded name' => ['pr%6Fmpt=login', 'login consent'];
+
+        yield 'empty value' => ['prompt=', 'consent'];
+
+        yield 'no value' => ['prompt', 'consent'];
+
+        yield 'value holding an equals sign' => ['prompt=a=b', 'a=b consent'];
+    }
+
+    public function testTheMergedPromptKeepsTheOtherEndpointParameters(): void
+    {
+        $redirect = $this->authorize(
+            new ScopeSet(['offline_access']),
+            'https://auth.example.com/authorize?tenant=acme&prompt=login&promptly=yes',
+        );
+
+        self::assertStringStartsWith('https://auth.example.com/authorize?tenant=acme&promptly=yes&', $redirect->url);
+    }
+
+    public function testTheMergedPromptLeavesNoDanglingQueryWhenItWasTheOnlyEndpointParameter(): void
+    {
+        $redirect = $this->authorize(
+            new ScopeSet(['offline_access']),
+            'https://auth.example.com/authorize?prompt=none',
+        );
+
+        self::assertStringStartsWith('https://auth.example.com/authorize?response_type=code&', $redirect->url);
+    }
+
+    public function testTheEndpointPromptSurvivesWhenNoConsentPromptIsSent(): void
+    {
+        $redirect = $this->authorize(
+            new ScopeSet(['files:read']),
+            'https://auth.example.com/authorize?prompt=login',
+        );
+
+        self::assertStringStartsWith('https://auth.example.com/authorize?prompt=login&', $redirect->url);
+    }
+
     public function testTheRedirectLeavesTheConsentScreenToTheServerWhenAskedForOfflineAccessWithoutOne(): void
     {
         $redirect = $this->authorize(

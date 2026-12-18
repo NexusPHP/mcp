@@ -8,6 +8,11 @@ in `0.x`, minor releases may include breaking changes.
 
 ## [Unreleased](https://github.com/NexusPHP/mcp/commits/1.x)
 
+### Fixed
+
+- An authorization request asking for `offline_access` carries a single `prompt` that merges `consent` with the values
+  of the authorization endpoint's own `prompt`, and drops `none`. Previously, it carried a second `prompt`.
+
 ## [v1.5.2](https://github.com/NexusPHP/mcp/compare/v1.5.1...v1.5.2) - 2026-12-08
 
 ### Added
