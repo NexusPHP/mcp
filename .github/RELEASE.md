@@ -61,6 +61,10 @@ One commit, titled `Prepare changelog for vX.Y.Z`:
 - In `CHANGELOG.md`, insert `## [vX.Y.Z](https://github.com/NexusPHP/mcp/compare/vPREV...vX.Y.Z) - YYYY-MM-DD`
   under the `## [Unreleased]` heading, so the unreleased entries move under the new heading and
   `Unreleased` is left empty.
+- In each of `src/Core/CHANGELOG.md`, `src/Server/CHANGELOG.md`, `src/Client/CHANGELOG.md` and
+  `src/Extension/CHANGELOG.md`, insert the same heading under `## [Unreleased]` and move that package's entries
+  under it. An entry belongs to the package that holds the class it names, and one that spans packages is split by
+  class. A package with no entry gets `No changes.` under the heading.
 - In `BREAKING_CHANGES.md`, rename `## vPREV to Unreleased` to `## vPREV to vX.Y.Z`. The section exists only
   when a change since the last release breaks something, written with its migration when that change lands.
   A release without breaking changes gets no section.
