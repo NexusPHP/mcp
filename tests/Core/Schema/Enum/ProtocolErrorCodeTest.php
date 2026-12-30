@@ -49,11 +49,20 @@ final class ProtocolErrorCodeTest extends AbstractMcpTestCase
         yield 'Internal error' => [ProtocolErrorCode::InternalError, -32_603];
     }
 
-    public function testProtocolErrorCodeFollowsJsonRpcSpecification(): void
+    #[DataProvider('provideProtocolErrorCodeFollowsJsonRpcSpecificationCases')]
+    public function testProtocolErrorCodeFollowsJsonRpcSpecification(int $value): void
+    {
+        self::assertGreaterThanOrEqual(-32_768, $value);
+        self::assertLessThanOrEqual(-32_000, $value);
+    }
+
+    /**
+     * @return iterable<string, array{int}>
+     */
+    public static function provideProtocolErrorCodeFollowsJsonRpcSpecificationCases(): iterable
     {
         foreach (ProtocolErrorCode::cases() as $case) {
-            self::assertGreaterThanOrEqual(-32_768, $case->value);
-            self::assertLessThanOrEqual(-32_000, $case->value);
+            yield $case->name => [$case->value];
         }
     }
 }
