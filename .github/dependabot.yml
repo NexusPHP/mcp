@@ -13,11 +13,6 @@ updates:
       time: '09:00'
       timezone: 'Asia/Manila'
     open-pull-requests-limit: 10
-    groups:
-      all-dependencies:
-        group-by: dependency-name
-        patterns:
-          - '*'
 
   - package-ecosystem: 'composer'
     directories:
@@ -28,8 +23,3 @@ updates:
       day: 'monday'
       time: '09:00'
       timezone: 'Asia/Manila'
-    groups:
-      all-dependencies:
-        group-by: dependency-name
-        patterns:
-          - '*'
